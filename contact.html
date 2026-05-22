@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJ Kicks - Contact Us</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-form {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .contact-info {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 2rem;
+        }
+
+        .contact-info-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info-icon {
+            font-size: 1.5rem;
+            color: var(--primary-accent);
+            min-width: 30px;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+
+        .contact-info-text {
+            flex: 1;
+        }
+
+        .contact-info-text strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--light-text);
+        }
+
+        .contact-info-text p {
+            margin-bottom: 0;
+        }
+
+        .form-success {
+            background-color: rgba(76, 175, 80, 0.1);
+            border: 1px solid var(--success-green);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            color: var(--success-green);
+            display: none;
+        }
+
+        .form-success i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body data-page="contact">
+    <div class="container">
+        <h1 style="margin-top: 2rem; text-align: center;">Contact Us</h1>
+        <p style="text-align: center; margin-bottom: 2rem;">We'd love to hear from you! Send us a message and we'll respond as soon as possible.</p>
+
+        <div class="contact-container">
+            <!-- Contact Form -->
+            <div>
+                <div class="contact-form" id="contactFormContainer">
+                    <h2>Send us a Message</h2>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="contactName">Full Name</label>
+                            <input type="text" id="contactName" placeholder="Your name" required>
+                            <div class="error-message"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactEmail">Email Address</label>
+                            <input type="email" id="contactEmail" placeholder="your@email.com" required>
+                            <div class="error-message"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactMessage">Message</label>
+                            <textarea id="contactMessage" placeholder="Tell us your thoughts..." required></textarea>
+                            <div class="error-message"></div>
+                        </div>
+
+                        <button type="submit" class="btn" style="width: 100%;">
+                            <i class="fas fa-paper-plane" style="margin-right: 0.5rem;"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <div class="form-success" id="formSuccess">
+                    <i class="fas fa-check-circle"></i>
+                    <h3 id="successName">Thanks [Name]!</h3>
+                    <p>We'll get back to you soon.</p>
+                </div>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <h3>Get In Touch</h3>
+
+                <div class="contact-info-item">
+                    <div class="contact-info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-info-text">
+                        <strong>Store Address</strong>
+                        <p>165H 23ave, Malabon, Texas</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-item">
+                    <div class="contact-info-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-info-text">
+                        <strong>Email</strong>
+                        <p><a href="mailto:juffer@gmail.com" style="color: var(--primary-accent);">juffer@gmail.com</a></p>
+                    </div>
+                </div>
+
+                <div class="contact-info-item">
+                    <div class="contact-info-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-info-text">
+                        <strong>Phone</strong>
+                        <p><a href="tel:+639123456789" style="color: var(--primary-accent);">+63 912 345 6789</a></p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
+                    <h4 style="margin-bottom: 1rem;">Follow Us</h4>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="#" title="Facebook" style="width: 45px; height: 45px; background-color: var(--primary-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.3rem; transition: all 0.3s ease;" onmouseover="this.style.backgroundColor='var(--primary-accent-dark)'; this.style.transform='scale(1.1)'" onmouseout="this.style.backgroundColor='var(--primary-accent)'; this.style.transform='scale(1)'">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" title="Instagram" style="width: 45px; height: 45px; background-color: var(--primary-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.3rem; transition: all 0.3s ease;" onmouseover="this.style.backgroundColor='var(--primary-accent-dark)'; this.style.transform='scale(1.1)'" onmouseout="this.style.backgroundColor='var(--primary-accent)'; this.style.transform='scale(1)'">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" title="Email" style="width: 45px; height: 45px; background-color: var(--primary-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.3rem; transition: all 0.3s ease;" onmouseover="this.style.backgroundColor='var(--primary-accent-dark)'; this.style.transform='scale(1.1)'" onmouseout="this.style.backgroundColor='var(--primary-accent)'; this.style.transform='scale(1)'">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem; padding: 1.5rem; background-color: rgba(255, 107, 53, 0.1); border: 1px solid var(--primary-accent); border-radius: 8px; text-align: center;">
+                    <p style="color: var(--light-text); margin-bottom: 0;">
+                        <strong>Business Hours</strong><br>
+                        Monday - Friday: 9:00 AM - 6:00 PM<br>
+                        Saturday: 10:00 AM - 5:00 PM<br>
+                        Sunday: Closed
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        // Check auth
+        authGuard();
+
+        // Render navbar and footer
+        renderNavbar();
+        renderFooter();
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const message = document.getElementById('contactMessage').value;
+
+            let hasErrors = false;
+
+            // Clear previous errors
+            document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
+
+            // Validation
+            if (!name || name.trim() === '') {
+                showError(document.getElementById('contactName'), 'Full name is required');
+                hasErrors = true;
+            } else {
+                clearError(document.getElementById('contactName'));
+            }
+
+            if (!email || email.trim() === '') {
+                showError(document.getElementById('contactEmail'), 'Email is required');
+                hasErrors = true;
+            } else if (!isValidEmail(email)) {
+                showError(document.getElementById('contactEmail'), 'Please enter a valid email address');
+                hasErrors = true;
+            } else {
+                clearError(document.getElementById('contactEmail'));
+            }
+
+            if (!message || message.trim() === '') {
+                showError(document.getElementById('contactMessage'), 'Message is required');
+                hasErrors = true;
+            } else if (message.trim().length < 10) {
+                showError(document.getElementById('contactMessage'), 'Message must be at least 10 characters');
+                hasErrors = true;
+            } else {
+                clearError(document.getElementById('contactMessage'));
+            }
+
+            if (!hasErrors) {
+                // Hide form and show success message
+                document.getElementById('contactFormContainer').style.display = 'none';
+                document.getElementById('formSuccess').style.display = 'block';
+                document.getElementById('successName').textContent = `Thanks ${name}!`;
+
+                // Reset form for next submission (hidden)
+                document.getElementById('contactForm').reset();
+
+                // Show form again after 3 seconds
+                setTimeout(() => {
+                    document.getElementById('contactFormContainer').style.display = 'block';
+                    document.getElementById('formSuccess').style.display = 'none';
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>

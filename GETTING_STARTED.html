@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJ Kicks - Getting Started</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1a1a2e;
+            color: #eaeaea;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+            border-bottom: 2px solid #FF6B35;
+        }
+
+        h1 {
+            color: #FF6B35;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: #FF6B35;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            color: #aaaaaa;
+            margin-bottom: 1rem;
+        }
+
+        a {
+            color: #FF6B35;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a:hover {
+            color: #E55A2B;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #FF6B35;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin-right: 1rem;
+            margin-top: 1rem;
+        }
+
+        .button:hover {
+            background-color: #E55A2B;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        }
+
+        .card {
+            background-color: #16213e;
+            border: 1px solid #2d3561;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .demo-box {
+            background-color: rgba(76, 175, 80, 0.1);
+            border: 1px solid #4CAF50;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .demo-box h3 {
+            color: #4CAF50;
+            margin-top: 0;
+        }
+
+        .demo-credentials {
+            background-color: #1a1a2e;
+            border-left: 3px solid #FF6B35;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            font-family: 'Courier New', monospace;
+            color: #eaeaea;
+        }
+
+        .steps {
+            list-style: none;
+            padding: 0;
+        }
+
+        .steps li {
+            background-color: #16213e;
+            border-left: 4px solid #FF6B35;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        .steps li strong {
+            color: #FF6B35;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature-item {
+            background-color: #16213e;
+            border: 1px solid #2d3561;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .feature-item .icon {
+            font-size: 2rem;
+            color: #FF6B35;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-item h4 {
+            margin-bottom: 0.5rem;
+            color: #eaeaea;
+        }
+
+        .section {
+            margin: 2rem 0;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #2d3561;
+            color: #aaaaaa;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            .button {
+                display: block;
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Welcome to AJ Kicks</h1>
+            <p>Your Premium Sneaker Store</p>
+        </header>
+
+        <div class="section">
+            <h2>Quick Start Guide</h2>
+            <p>Welcome! This e-commerce platform is ready to use. Here's everything you need to know to get started.</p>
+        </div>
+
+        <div class="demo-box">
+            <h3>🎯 Demo Credentials (Pre-Loaded)</h3>
+            <p>Use these credentials to test the platform:</p>
+            <div class="demo-credentials">
+                <strong>Email:</strong> demo@example.com<br>
+                <strong>Password:</strong> password123
+            </div>
+            <p>Or <a href="register.html">create your own account</a> to test the registration flow.</p>
+        </div>
+
+        <div class="section">
+            <h2>📋 Getting Started Steps</h2>
+            <ol class="steps">
+                <li><strong>Open the App</strong> - Start with <code>index.html</code> in your browser</li>
+                <li><strong>Login or Register</strong> - Use demo credentials or create a new account</li>
+                <li><strong>Browse Products</strong> - Explore sneakers by category, price, and size</li>
+                <li><strong>Add to Cart</strong> - Select size and quantity, then add items</li>
+                <li><strong>Review Cart</strong> - Adjust quantities and see totals</li>
+                <li><strong>Checkout</strong> - Enter delivery details and select payment method</li>
+                <li><strong>Confirm Order</strong> - View your order summary and ID</li>
+            </ol>
+        </div>
+
+        <div class="section">
+            <h2>✨ Key Features</h2>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <div class="icon">🔐</div>
+                    <h4>Secure Auth</h4>
+                    <p>Login & register with email validation</p>
+                </div>
+                <div class="feature-item">
+                    <div class="icon">🔍</div>
+                    <h4>Smart Search</h4>
+                    <p>Search and filter products instantly</p>
+                </div>
+                <div class="feature-item">
+                    <div class="icon">🛒</div>
+                    <h4>Shopping Cart</h4>
+                    <p>Add, remove, and manage items</p>
+                </div>
+                <div class="feature-item">
+                    <div class="icon">💳</div>
+                    <h4>Checkout</h4>
+                    <p>Complete order with validation</p>
+                </div>
+                <div class="feature-item">
+                    <div class="icon">📱</div>
+                    <h4>Responsive</h4>
+                    <p>Works on all devices</p>
+                </div>
+                <div class="feature-item">
+                    <div class="icon">💾</div>
+                    <h4>Persistent Data</h4>
+                    <p>Data saved in localStorage</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📦 What's Included</h2>
+            <div class="card">
+                <h3>12 Premium Sneakers</h3>
+                <ul style="margin-left: 1.5rem;">
+                    <li><strong>Running:</strong> Adidas Ultra Boost, Nike Vaporfly, New Balance 990v5</li>
+                    <li><strong>Lifestyle:</strong> Air Jordan 1, Converse Chuck Taylor, Puma RS-X</li>
+                    <li><strong>Basketball:</strong> LeBron James 20, Giannis 1, Kyrie Irving 8</li>
+                    <li><strong>Limited Edition:</strong> Travis Scott AJ1, Dior Jordan 1, Off-White Blazer</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>🎨 Modern Design</h3>
+                <p>Beautiful dark theme with orange accents, responsive layout, and smooth animations. Built with vanilla CSS (no frameworks).</p>
+            </div>
+
+            <div class="card">
+                <h3>💰 Realistic E-Commerce Flow</h3>
+                <p>Complete checkout process with form validation, customer details collection, payment method selection, and order confirmation with unique order IDs.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🌟 Test Scenarios</h2>
+            <div class="card">
+                <h3>1. Test Login/Register</h3>
+                <p>Try the demo account, then create a new one at <a href="register.html">register.html</a></p>
+            </div>
+
+            <div class="card">
+                <h3>2. Test Product Filtering</h3>
+                <p>Go to <a href="products.html">products.html</a> and try searching, filtering by category, price, and size</p>
+            </div>
+
+            <div class="card">
+                <h3>3. Test Shopping Flow</h3>
+                <p>Add items to cart, adjust quantities, and proceed to checkout</p>
+            </div>
+
+            <div class="card">
+                <h3>4. Test Cart Persistence</h3>
+                <p>Add items to cart, refresh the page - your items will still be there!</p>
+            </div>
+
+            <div class="card">
+                <h3>5. Test Checkout Form</h3>
+                <p>Try submitting the checkout form with invalid data to see validation in action</p>
+            </div>
+
+            <div class="card">
+                <h3>6. Test Contact Form</h3>
+                <p>Send a message via <a href="contact.html">contact.html</a> and see the success message</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🚀 Get Started Now</h2>
+            <p>Ready to explore? Click below to start:</p>
+            <a href="index.html" class="button">Login / Register</a>
+            <a href="products.html" class="button" style="background-color: #16213e; border: 2px solid #FF6B35; color: #FF6B35;">Browse Products</a>
+        </div>
+
+        <div class="section">
+            <h2>📞 Contact & Support</h2>
+            <div class="card">
+                <p><strong>Email:</strong> juffer@gmail.com</p>
+                <p><strong>Phone:</strong> +63 912 345 6789</p>
+                <p><strong>Address:</strong> 165H 23ave, Malabon, Texas</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 AJ Kicks. Premium Sneakers for Every Stride.</p>
+            <p style="margin-top: 1rem;">No backend required • Data in localStorage • Vanilla JavaScript</p>
+        </footer>
+    </div>
+</body>
+</html>

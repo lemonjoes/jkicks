@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJ Kicks - Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="card auth-card">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h1><i class="fas fa-shoe-prints" style="color: #FF6B35;"></i> AJ Kicks</h1>
+                <p style="color: var(--muted-text);">Create Your Account</p>
+            </div>
+
+            <div id="successMessage" style="display: none;">
+                <div style="background-color: rgba(76, 175, 80, 0.1); border: 1px solid var(--success-green); border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem; color: var(--success-green); text-align: center;">
+                    <i class="fas fa-check-circle" style="margin-right: 0.5rem;"></i> Account created successfully! Redirecting...
+                </div>
+            </div>
+
+            <form id="registerForm" style="display: block;">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" placeholder="John Doe" required>
+                    <div class="error-message"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="your@email.com" required>
+                    <div class="error-message"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Minimum 6 characters" required>
+                    <div class="error-message"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Re-enter your password" required>
+                    <div class="error-message"></div>
+                </div>
+
+                <button type="submit" class="btn" style="width: 100%;">Register</button>
+            </form>
+
+            <p style="text-align: center; margin-top: 1.5rem;">
+                Already have an account? <a href="index.html">Login here</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            // Clear previous errors
+            document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
+
+            const result = registerUser(fullName, email, password, confirmPassword);
+
+            if (result.success) {
+                document.getElementById('registerForm').style.display = 'none';
+                document.getElementById('successMessage').style.display = 'block';
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+            } else {
+                // Show errors for each field
+                const errorMap = {
+                    fullName: 'fullName',
+                    email: 'email',
+                    password: 'password',
+                    confirmPassword: 'confirmPassword'
+                };
+
+                Object.keys(result.errors).forEach(key => {
+                    const fieldId = errorMap[key];
+                    if (fieldId) {
+                        const field = document.getElementById(fieldId);
+                        showError(field, result.errors[key]);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

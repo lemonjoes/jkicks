@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJ Kicks - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+    <div class="container py-4">
+        <!-- Hero Banner -->
+        <div class="hero">
+            <h1>Step Into Your Best Game</h1>
+            <p>Premium sneakers for every stride</p>
+            <a href="products.html" class="btn">Shop Now</a>
+        </div>
+
+        <!-- Featured Categories Section -->
+        <section class="my-4">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="grid grid-4">
+                <div class="card" style="text-align: center; cursor: pointer;" onclick="window.location.href='products.html?category=Running'">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <h3>Running</h3>
+                    <p>Lightweight & responsive</p>
+                </div>
+                <div class="card" style="text-align: center; cursor: pointer;" onclick="window.location.href='products.html?category=Lifestyle'">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Lifestyle</h3>
+                    <p>Casual & stylish</p>
+                </div>
+                <div class="card" style="text-align: center; cursor: pointer;" onclick="window.location.href='products.html?category=Basketball'">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">
+                        <i class="fas fa-basketball"></i>
+                    </div>
+                    <h3>Basketball</h3>
+                    <p>Performance on court</p>
+                </div>
+                <div class="card" style="text-align: center; cursor: pointer;" onclick="window.location.href='products.html?category=Limited+Edition'">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Limited Edition</h3>
+                    <p>Exclusive drops</p>
+                </div>
+            </div>
+        </section>
+
+     
+        <section class="my-4">
+            <h2 class="section-title">Best Sellers</h2>
+            <div id="bestSellers" class="grid grid-3"></div>
+        </section>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="products.js"></script>
+    <script src="cart.js"></script>
+    <script>
+        // Check auth
+        authGuard();
+
+        // Render navbar and footer
+        renderNavbar();
+        renderFooter();
+
+        // Render best sellers (first 4 products)
+        const bestSellersContainer = document.getElementById('bestSellers');
+        const bestSellers = products.slice(0, 4);
+
+        bestSellersContainer.innerHTML = bestSellers.map(product => `
+            <div class="card product-card">
+                <img src="${product.image}" alt="${product.name}" class="product-image">
+                <span class="category-badge">${product.category}</span>
+                <h3 style="margin: 0.5rem 0;">${product.name}</h3>
+                <div class="product-price">${formatPrice(product.price)}</div>
+                <p style="font-size: 0.9rem;">${product.description.substring(0, 60)}...</p>
+                <a href="product-detail.html?id=${product.id}" class="btn" style="width: 100%;">View Details</a>
+            </div>
+        `).join('');
+
+        // Add margin to sections
+        document.querySelectorAll('section').forEach(section => {
+            section.style.marginTop = '3rem';
+            section.style.marginBottom = '3rem';
+        });
+    </script>
+</body>
+</html>

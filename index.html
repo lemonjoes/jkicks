@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJ Kicks - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="card auth-card">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h1><i class="fas fa-shoe-prints" style="color: #FF6B35;"></i> AJ Kicks</h1>
+                <p style="color: var(--muted-text);">Premium Sneakers for Every Stride</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="your@email.com" required>
+                    <div class="error-message"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                    <div class="error-message"></div>
+                </div>
+
+                <div id="credentialError" class="error-message" style="display: none;"></div>
+
+                <button type="submit" class="btn" style="width: 100%;">Login</button>
+            </form>
+
+            <p style="text-align: center; margin-top: 1.5rem;">
+                Don't have an account? <a href="register.html">Register here</a>
+            </p>
+
+            
+    </div>
+
+    <script src="main.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            // Clear previous errors
+            document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
+
+            const result = loginUser(email, password);
+
+            if (result.success) {
+                // Add demo user if it doesn't exist
+                const users = JSON.parse(localStorage.getItem('users')) || [];
+                if (!users.some(u => u.email === 'demo@example.com')) {
+                    users.push({
+                        id: Date.now(),
+                        fullName: 'Demo User',
+                        email: 'demo@example.com',
+                        password: 'password123'
+                    });
+                    localStorage.setItem('users', JSON.stringify(users));
+                }
+
+                window.location.href = 'home.html';
+            } else {
+                if (result.errors.credentials) {
+                    document.getElementById('credentialError').textContent = result.errors.credentials;
+                    document.getElementById('credentialError').style.display = 'block';
+                }
+                if (result.errors.email) {
+                    showError(document.getElementById('email'), result.errors.email);
+                }
+                if (result.errors.password) {
+                    showError(document.getElementById('password'), result.errors.password);
+                }
+            }
+        });
+
+        // Initialize demo user on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            if (!users.some(u => u.email === 'demo@example.com')) {
+                users.push({
+                    id: Date.now(),
+                    fullName: 'Demo User',
+                    email: 'demo@example.com',
+                    password: 'password123'
+                });
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+        });
+    </script>
+</body>
+</html>

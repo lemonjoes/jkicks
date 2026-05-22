@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJ Kicks - Cart</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .cart-container {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+            margin-top: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .empty-cart i {
+            font-size: 3rem;
+            color: var(--muted-text);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .cart-container {
+                grid-template-columns: 1fr;
+            }
+
+            .order-summary {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body data-page="cart">
+    <div class="container">
+        <h1 style="margin-top: 2rem;">Shopping Cart</h1>
+
+        <div class="cart-container">
+            <div id="cartItems"></div>
+            <div id="cartSummary"></div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="products.js"></script>
+    <script src="cart.js"></script>
+    <script>
+        // Check auth
+        authGuard();
+
+        // Render navbar and footer
+        renderNavbar();
+        renderFooter();
+
+        function renderCart() {
+            const items = getCartItems();
+            const cartItemsContainer = document.getElementById('cartItems');
+
+            if (items.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h2>Your cart is empty</h2>
+                        <p>Start shopping to add items to your cart!</p>
+                        <a href="products.html" class="btn" style="margin-top: 1rem; display: inline-block;">Continue Shopping</a>
+                    </div>
+                `;
+
+                document.getElementById('cartSummary').innerHTML = '';
+                return;
+            }
+
+            const itemsHTML = items.map(item => `
+                <div class="cart-item">
+                    <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                    <div class="cart-item-details">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-size">Size ${item.size}</div>
+                        <div class="cart-item-price">${formatPrice(item.price)}</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="margin-bottom: 1rem;">
+                            <button onclick="updateQuantity(${item.id}, ${item.size}, ${item.quantity - 1})" style="width: 30px; height: 30px; padding: 0; border: 1px solid var(--border-color); background-color: var(--card-bg); color: var(--light-text); border-radius: 4px; cursor: pointer;">−</button>
+                            <span style="margin: 0 0.5rem; font-weight: 600; min-width: 30px; display: inline-block;">${item.quantity}</span>
+                            <button onclick="updateQuantity(${item.id}, ${item.size}, ${item.quantity + 1})" style="width: 30px; height: 30px; padding: 0; border: 1px solid var(--border-color); background-color: var(--card-bg); color: var(--light-text); border-radius: 4px; cursor: pointer;">+</button>
+                        </div>
+                        <button onclick="removeItem(${item.id}, ${item.size})" class="remove-btn" title="Remove">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            cartItemsContainer.innerHTML = itemsHTML;
+
+            // Render summary
+            const subtotal = calculateSubtotal(items);
+            const shipping = calculateShipping(items);
+            const total = calculateTotal(items);
+
+            const summaryHTML = `
+                <div class="order-summary">
+                    <h3>Order Summary</h3>
+                    ${items.map(item => `
+                        <div class="summary-item">
+                            <div>
+                                <div>${item.name}</div>
+                                <div style="color: var(--muted-text); font-size: 0.9rem;">Size ${item.size} × ${item.quantity}</div>
+                            </div>
+                            <div>${formatPrice(item.price * item.quantity)}</div>
+                        </div>
+                    `).join('')}
+                    <div class="summary-item">
+                        <span>Subtotal</span>
+                        <span>${formatPrice(subtotal)}</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Shipping</span>
+                        <span>${formatPrice(shipping)}</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>Total</span>
+                        <span>${formatPrice(total)}</span>
+                    </div>
+                    <a href="checkout.html" class="btn" style="width: 100%; text-align: center; display: block; margin-top: 1.5rem;">Proceed to Checkout</a>
+                </div>
+            `;
+
+            document.getElementById('cartSummary').innerHTML = summaryHTML;
+        }
+
+        function removeItem(productId, size) {
+            if (confirm('Remove this item from cart?')) {
+                removeItemFromCart(productId, size);
+                renderCart();
+                renderNavbar(); // Update cart badge
+            }
+        }
+
+        function updateQuantity(productId, size, newQuantity) {
+            updateCartItemQuantity(productId, size, newQuantity);
+            renderCart();
+            renderNavbar(); // Update cart badge
+        }
+
+        // Initial render
+        renderCart();
+    </script>
+</body>
+</html>

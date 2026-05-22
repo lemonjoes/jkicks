@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJ Kicks - Product Details</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .product-detail-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-image-large {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            background-color: rgba(255, 107, 53, 0.1);
+        }
+
+        .product-info h1 {
+            margin-bottom: 1rem;
+        }
+
+        .product-info .category-badge {
+            margin-bottom: 1rem;
+        }
+
+        .product-info .product-price {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-info .product-description {
+            margin-bottom: 2rem;
+            color: var(--muted-text);
+            line-height: 1.8;
+        }
+
+        .product-detail-section {
+            margin-bottom: 2rem;
+        }
+
+        .product-detail-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            color: var(--primary-accent);
+        }
+
+        .back-link:hover {
+            color: var(--primary-accent-dark);
+        }
+
+        @media (max-width: 768px) {
+            .product-detail-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .product-image-large {
+                height: 300px;
+            }
+
+            .size-selector {
+                justify-content: flex-start;
+            }
+
+            .add-to-cart-btn {
+                padding: 12px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body data-page="product-detail">
+    <div class="container">
+        <a href="products.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Products</a>
+
+        <div id="productDetail"></div>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="products.js"></script>
+    <script src="cart.js"></script>
+    <script>
+        // Check auth
+        authGuard();
+
+        // Render navbar and footer
+        renderNavbar();
+        renderFooter();
+
+        // Get product ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = parseInt(urlParams.get('id'));
+
+        if (!productId) {
+            window.location.href = 'products.html';
+        }
+
+        const product = getProductById(productId);
+
+        if (!product) {
+            window.location.href = 'products.html';
+        }
+
+        let selectedSize = null;
+        let selectedQuantity = 1;
+
+        const productDetail = document.getElementById('productDetail');
+        productDetail.innerHTML = `
+            <div class="product-detail-container">
+                <div>
+                    <img src="${product.image}" alt="${product.name}" class="product-image-large">
+                </div>
+                <div class="product-info">
+                    <span class="category-badge">${product.category}</span>
+                    <h1>${product.name}</h1>
+                    <div class="product-price">${formatPrice(product.price)}</div>
+
+                    <div class="product-description">
+                        ${product.description}
+                    </div>
+
+                    <div class="product-detail-section">
+                        <h3>Select Size</h3>
+                        <div class="size-selector" id="sizeSelector">
+                            ${product.sizes.map(size => `
+                                <button type="button" class="size-btn" onclick="selectSize(${size})">${size}</button>
+                            `).join('')}
+                        </div>
+                        <div id="sizeError" class="error-message" style="display: none; margin-top: 0.5rem;"></div>
+                    </div>
+
+                    <div class="product-detail-section">
+                        <h3>Quantity</h3>
+                        <div class="quantity-controls">
+                            <button type="button" onclick="decreaseQuantity()">−</button>
+                            <span class="quantity-display" id="quantityDisplay">1</span>
+                            <button type="button" onclick="increaseQuantity()">+</button>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="addToCartClick()" class="btn add-to-cart-btn">
+                        <i class="fas fa-shopping-cart" style="margin-right: 0.5rem;"></i> Add to Cart
+                    </button>
+
+                    <div id="successMessage" style="margin-top: 1rem; padding: 1rem; background-color: rgba(76, 175, 80, 0.1); border: 1px solid var(--success-green); border-radius: 8px; color: var(--success-green); display: none; text-align: center;">
+                        <i class="fas fa-check-circle" style="margin-right: 0.5rem;"></i> <span id="successText">Added to cart!</span>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        function selectSize(size) {
+            selectedSize = size;
+            document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('sizeError').style.display = 'none';
+        }
+
+        function increaseQuantity() {
+            selectedQuantity++;
+            document.getElementById('quantityDisplay').textContent = selectedQuantity;
+        }
+
+        function decreaseQuantity() {
+            if (selectedQuantity > 1) {
+                selectedQuantity--;
+                document.getElementById('quantityDisplay').textContent = selectedQuantity;
+            }
+        }
+
+        function addToCartClick() {
+            if (!selectedSize) {
+                document.getElementById('sizeError').textContent = 'Please select a size';
+                document.getElementById('sizeError').style.display = 'block';
+                return;
+            }
+
+            const result = addItemToCart(product, selectedSize, selectedQuantity);
+
+            if (result.success) {
+                document.getElementById('successMessage').style.display = 'block';
+                document.getElementById('successText').textContent = `${product.name} added to cart!`;
+
+                setTimeout(() => {
+                    document.getElementById('successMessage').style.display = 'none';
+                }, 3000);
+
+                renderNavbar(); // Update cart badge
+            }
+        }
+    </script>
+</body>
+</html>

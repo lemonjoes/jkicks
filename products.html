@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJ Kicks - Products</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .products-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .filters-sidebar {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            height: fit-content;
+            position: sticky;
+            top: 80px;
+        }
+
+        .filter-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .filter-group h4 {
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .filter-group input[type="text"],
+        .filter-group select {
+            width: 100%;
+        }
+
+        .filter-group label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            color: var(--light-text);
+            cursor: pointer;
+        }
+
+        .filter-group input[type="radio"] {
+            width: auto;
+            margin-right: 0.5rem;
+            margin-bottom: 0;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .no-products {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem;
+            color: var(--muted-text);
+        }
+
+        @media (max-width: 768px) {
+            .products-container {
+                grid-template-columns: 1fr;
+            }
+
+            .filters-sidebar {
+                position: static;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body data-page="products">
+    <div class="container">
+        <h1 style="margin-top: 2rem;">Our Products</h1>
+
+        <div class="products-container">
+            <!-- Filters Sidebar -->
+            <div class="filters-sidebar">
+                <h3 style="margin-bottom: 1.5rem;">Filters</h3>
+
+                <!-- Search -->
+                <div class="filter-group">
+                    <h4>Search</h4>
+                    <input type="text" id="searchInput" placeholder="Search products..." onkeyup="applyFilters()">
+                </div>
+
+                <!-- Category Filter -->
+                <div class="filter-group">
+                    <h4>Category</h4>
+                    <select id="categoryFilter" onchange="applyFilters()">
+                        <option value="All">All Categories</option>
+                        <option value="Running">Running</option>
+                        <option value="Lifestyle">Lifestyle</option>
+                        <option value="Basketball">Basketball</option>
+                        <option value="Limited Edition">Limited Edition</option>
+                    </select>
+                </div>
+
+                <!-- Price Filter -->
+                <div class="filter-group">
+                    <h4>Price Range</h4>
+                    <select id="priceFilter" onchange="applyFilters()">
+                        <option value="0-99999">All Prices</option>
+                        <option value="0-2999">Under ₱3,000</option>
+                        <option value="3000-6000">₱3,000 - ₱6,000</option>
+                        <option value="6001-99999">Above ₱6,000</option>
+                    </select>
+                </div>
+
+                <!-- Size Filter -->
+                <div class="filter-group">
+                    <h4>Size</h4>
+                    <select id="sizeFilter" onchange="applyFilters()">
+                        <option value="">All Sizes</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                    </select>
+                </div>
+
+                <button onclick="resetFilters()" class="btn btn-secondary" style="width: 100%; margin-top: 1rem;">Reset Filters</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div>
+                <div id="productsGrid" class="products-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="products.js"></script>
+    <script src="cart.js"></script>
+    <script>
+        // Check auth
+        authGuard();
+
+        // Render navbar and footer
+        renderNavbar();
+        renderFooter();
+
+        // Handle URL parameter for category
+        const urlParams = new URLSearchParams(window.location.search);
+        const categoryParam = urlParams.get('category');
+        if (categoryParam) {
+            document.getElementById('categoryFilter').value = categoryParam;
+        }
+
+        function applyFilters() {
+            const filters = {
+                search: document.getElementById('searchInput').value,
+                category: document.getElementById('categoryFilter').value,
+                size: document.getElementById('sizeFilter').value
+            };
+
+            const priceRange = document.getElementById('priceFilter').value.split('-');
+            filters.minPrice = parseInt(priceRange[0]);
+            filters.maxPrice = parseInt(priceRange[1]);
+
+            const filtered = filterProducts(filters);
+            displayProducts(filtered);
+        }
+
+        function displayProducts(productList) {
+            const grid = document.getElementById('productsGrid');
+
+            if (productList.length === 0) {
+                grid.innerHTML = '<div class="no-products"><i class="fas fa-search" style="font-size: 2rem; margin-bottom: 1rem; display: block;"></i>No products found. Try adjusting your filters.</div>';
+                return;
+            }
+
+            grid.innerHTML = productList.map(product => `
+                <div class="card product-card">
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    <span class="category-badge">${product.category}</span>
+                    <h3 style="margin: 0.5rem 0; font-size: 1.1rem;">${product.name}</h3>
+                    <div class="product-price">${formatPrice(product.price)}</div>
+                    <a href="product-detail.html?id=${product.id}" class="btn" style="width: 100%; display: block; text-align: center;">View Details</a>
+                </div>
+            `).join('');
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('categoryFilter').value = 'All';
+            document.getElementById('priceFilter').value = '0-99999';
+            document.getElementById('sizeFilter').value = '';
+            applyFilters();
+        }
+
+        // Initial display
+        applyFilters();
+    </script>
+</body>
+</html>

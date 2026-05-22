@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJ Kicks - Checkout</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+            margin-top: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .checkout-form {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .checkout-form h2 {
+            margin-bottom: 1.5rem;
+        }
+
+        .payment-options {
+            margin-bottom: 2rem;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background-color: var(--dark-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-option:hover {
+            border-color: var(--primary-accent);
+        }
+
+        .payment-option input[type="radio"] {
+            width: auto;
+            margin-right: 1rem;
+            margin-bottom: 0;
+        }
+
+        .payment-option.selected {
+            background-color: rgba(255, 107, 53, 0.1);
+            border-color: var(--primary-accent);
+        }
+
+        @media (max-width: 768px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+
+            .order-summary {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body data-page="checkout">
+    <div class="container">
+        <h1 style="margin-top: 2rem;">Checkout</h1>
+
+        <div class="checkout-container">
+            <div class="checkout-form">
+                <h2>Delivery Details</h2>
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" required>
+                        <div class="error-message"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Complete Address *</label>
+                        <textarea id="address" required></textarea>
+                        <div class="error-message"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Contact Number (11 digits) *</label>
+                        <input type="tel" id="phone" placeholder="09XXXXXXXXX" required>
+                        <div class="error-message"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Payment Method *</label>
+                        <div class="payment-options">
+                            <div class="payment-option selected" onclick="selectPayment('Cash on Delivery', event)">
+                                <input type="radio" id="cod" name="paymentMethod" value="Cash on Delivery" checked>
+                                <label for="cod" style="margin-bottom: 0; cursor: pointer;">
+                                    <i class="fas fa-money-bill-wave" style="margin-right: 0.5rem; color: var(--primary-accent);"></i>
+                                    Cash on Delivery
+                                </label>
+                            </div>
+                            <div class="payment-option" onclick="selectPayment('GCash', event)">
+                                <input type="radio" id="gcash" name="paymentMethod" value="GCash">
+                                <label for="gcash" style="margin-bottom: 0; cursor: pointer;">
+                                    <i class="fas fa-mobile-alt" style="margin-right: 0.5rem; color: var(--primary-accent);"></i>
+                                    GCash
+                                </label>
+                            </div>
+                            <div class="payment-option" onclick="selectPayment('Credit/Debit Card', event)">
+                                <input type="radio" id="card" name="paymentMethod" value="Credit/Debit Card">
+                                <label for="card" style="margin-bottom: 0; cursor: pointer;">
+                                    <i class="fas fa-credit-card" style="margin-right: 0.5rem; color: var(--primary-accent);"></i>
+                                    Credit/Debit Card
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn" style="width: 100%; padding: 15px; font-size: 1.1rem;">
+                        <i class="fas fa-check-circle" style="margin-right: 0.5rem;"></i> Place Order
+                    </button>
+                </form>
+            </div>
+
+            <div id="cartSummary"></div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="products.js"></script>
+    <script src="cart.js"></script>
+    <script>
+        // Check auth
+        authGuard();
+
+        // Render navbar and footer
+        renderNavbar();
+        renderFooter();
+
+        // Check if cart is empty
+        const cart = getCartItems();
+        if (cart.length === 0) {
+            window.location.href = 'cart.html';
+        }
+
+        // Render order summary
+        function renderSummary() {
+            const items = cart;
+            const subtotal = calculateSubtotal(items);
+            const shipping = calculateShipping(items);
+            const total = calculateTotal(items);
+
+            const summaryHTML = `
+                <div class="order-summary">
+                    <h3>Order Summary</h3>
+                    ${items.map(item => `
+                        <div class="summary-item">
+                            <div>
+                                <div>${item.name}</div>
+                                <div style="color: var(--muted-text); font-size: 0.9rem;">Size ${item.size} × ${item.quantity}</div>
+                            </div>
+                            <div>${formatPrice(item.price * item.quantity)}</div>
+                        </div>
+                    `).join('')}
+                    <div class="summary-item">
+                        <span>Subtotal</span>
+                        <span>${formatPrice(subtotal)}</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Shipping</span>
+                        <span>${formatPrice(shipping)}</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>Total</span>
+                        <span>${formatPrice(total)}</span>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('cartSummary').innerHTML = summaryHTML;
+        }
+
+        function selectPayment(method, event) {
+            document.querySelectorAll('.payment-option').forEach(opt => opt.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+            const radio = event.currentTarget.querySelector('input[type="radio"]');
+            radio.checked = true;
+        }
+
+        document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const customerDetails = {
+                fullName: document.getElementById('fullName').value,
+                address: document.getElementById('address').value,
+                phone: document.getElementById('phone').value,
+                paymentMethod: document.querySelector('input[name="paymentMethod"]:checked').value
+            };
+
+            // Clear previous errors
+            document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('input, textarea').forEach(el => el.style.borderColor = '');
+
+            const result = placeOrder(customerDetails);
+
+            if (result.success) {
+                window.location.href = 'confirmation.html';
+            } else {
+                if (result.errors) {
+                    Object.keys(result.errors).forEach(key => {
+                        const field = document.getElementById(key);
+                        if (field) {
+                            showError(field, result.errors[key]);
+                        }
+                    });
+                }
+            }
+        });
+
+        // Initial render
+        renderSummary();
+    </script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJ Kicks - Order Confirmation</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .confirmation-details {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 600px;
+        }
+
+        .confirmation-detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .confirmation-detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .confirmation-detail-label {
+            font-weight: 600;
+            color: var(--light-text);
+        }
+
+        .confirmation-detail-value {
+            color: var(--muted-text);
+        }
+
+        .order-items {
+            background-color: var(--dark-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .order-item-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .order-item-row:last-child {
+            border-bottom: none;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .action-buttons a {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body data-page="confirmation">
+    <div class="container">
+        <div class="confirmation-container">
+            <div class="confirmation-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+
+            <h1>Order Successfully Placed!</h1>
+            <p>Thank you for shopping with AJ Kicks. Your order is on its way.</p>
+
+            <div id="confirmationDetails"></div>
+
+            <div class="action-buttons">
+                <a href="products.html" class="btn">Continue Shopping</a>
+                <a href="home.html" class="btn btn-secondary">Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="products.js"></script>
+    <script src="cart.js"></script>
+    <script>
+        // Check auth
+        authGuard();
+
+        // Render navbar and footer
+        renderNavbar();
+        renderFooter();
+
+        // Get order from localStorage
+        const order = JSON.parse(localStorage.getItem('lastOrder'));
+
+        if (!order) {
+            window.location.href = 'home.html';
+        }
+
+        // Render confirmation details
+        const detailsHTML = `
+            <div class="confirmation-details">
+                <h2 style="text-align: center; margin-bottom: 2rem;">Order Details</h2>
+
+                <div class="confirmation-detail-row">
+                    <span class="confirmation-detail-label">Order ID:</span>
+                    <span class="confirmation-detail-value" style="color: var(--primary-accent); font-weight: 600;">${order.orderId}</span>
+                </div>
+
+                <div class="confirmation-detail-row">
+                    <span class="confirmation-detail-label">Customer Name:</span>
+                    <span class="confirmation-detail-value">${order.customerName}</span>
+                </div>
+
+                <div class="confirmation-detail-row">
+                    <span class="confirmation-detail-label">Delivery Address:</span>
+                    <span class="confirmation-detail-value">${order.address}</span>
+                </div>
+
+                <div class="confirmation-detail-row">
+                    <span class="confirmation-detail-label">Contact Number:</span>
+                    <span class="confirmation-detail-value">${order.phone}</span>
+                </div>
+
+                <div class="confirmation-detail-row">
+                    <span class="confirmation-detail-label">Payment Method:</span>
+                    <span class="confirmation-detail-value">${order.paymentMethod}</span>
+                </div>
+
+                <div class="confirmation-detail-row">
+                    <span class="confirmation-detail-label">Order Date:</span>
+                    <span class="confirmation-detail-value">${order.date}</span>
+                </div>
+
+                <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Items Ordered</h3>
+                <div class="order-items">
+                    ${order.items.map(item => `
+                        <div class="order-item-row">
+                            <div>
+                                <div style="font-weight: 600;">${item.name}</div>
+                                <div style="font-size: 0.9rem; color: var(--muted-text);">Size ${item.size} × ${item.quantity}</div>
+                            </div>
+                            <div>${formatPrice(item.price * item.quantity)}</div>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+                    <div class="confirmation-detail-row">
+                        <span class="confirmation-detail-label">Subtotal:</span>
+                        <span class="confirmation-detail-value">${formatPrice(order.subtotal)}</span>
+                    </div>
+
+                    <div class="confirmation-detail-row">
+                        <span class="confirmation-detail-label">Shipping:</span>
+                        <span class="confirmation-detail-value">${formatPrice(order.shipping)}</span>
+                    </div>
+
+                    <div class="confirmation-detail-row">
+                        <span class="confirmation-detail-label" style="font-size: 1.2rem; color: var(--primary-accent);">Total:</span>
+                        <span class="confirmation-detail-value" style="font-size: 1.2rem; color: var(--primary-accent); font-weight: 700;">${formatPrice(order.total)}</span>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem; padding: 1.5rem; background-color: rgba(76, 175, 80, 0.1); border: 1px solid var(--success-green); border-radius: 8px; text-align: center; color: var(--success-green);">
+                    <i class="fas fa-envelope-circle-check" style="font-size: 1.5rem; margin-bottom: 0.5rem; display: block;"></i>
+                    <p>A confirmation email has been sent to your registered email address.</p>
+                    <p style="font-size: 0.9rem; margin: 0;">Your order is being prepared for shipment.</p>
+                </div>
+            </div>
+        `;
+
+        document.getElementById('confirmationDetails').innerHTML = detailsHTML;
+    </script>
+</body>
+</html>
